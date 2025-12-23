@@ -6,7 +6,6 @@ db = SQLAlchemy()
 
 class Messages(db.Model):
     __tablename__ = "messages"
-
     id = db.Column(db.Integer, primary_key=True)
     text = db.Column(db.String(255), nullable = False)
     tone = db.Column(db.String(15), nullable = False)
@@ -27,8 +26,7 @@ class User(db.Model):
     patient = db.Column(db.Integer, default=0)
 
     archived = db.relationship("ArchiveText", backref = "user" , lazy = "dynamic" ) #basically query which is stored as relationship, aka user.archived = SELECT * FROM archive WHERE user.iD = uID 
-    # lastSeen = db.Column(db.JSON, default=list) risky as all users will share a single list 
-    lastSeen = db.Column(db.JSON, default= lambda:[]) 
+    lastSeen = db.Column(db.JSON, default=list) #directly infer type, not risky
 
     
 class ArchiveText(db.Model):

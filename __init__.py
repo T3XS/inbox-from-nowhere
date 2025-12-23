@@ -33,3 +33,27 @@ def createApp():
             db.session.commit()
 
     return app
+
+
+
+# def createApp():
+#     app = Flask(__name__)
+    
+#     basedir = os.path.abspath(os.path.dirname(__file__))
+#     sqlite_uri = 'sqlite:///' + os.path.join(basedir, 'database.db')
+#     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", sqlite_uri)
+#     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+#     app.secret_key = os.getenv("SECRET_KEY", "dev_key_only")
+
+#     db.init_app(app)
+#     routes(app)
+
+#     with app.app_context():
+#         db.create_all()
+#         if not Messages.query.first():
+#             for i, message in enumerate(messages, start=1):
+#                 db.session.add(Messages(id=i, **message))
+#             db.session.commit()
+#             print("Database initialized with SQLite.")
+
+#     return app
