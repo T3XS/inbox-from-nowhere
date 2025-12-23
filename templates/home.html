@@ -82,6 +82,45 @@
         }
         window.onload = type;
       }
+
+      // Spotlight effect on hover: focus 3-4 fragments with smooth pop animation
+      const archiveSection = document.querySelector('.archive');
+      const archivedMessages = Array.from(document.querySelectorAll('.archived-msg'));
+      
+      archivedMessages.forEach((msg, idx) => {
+        msg.addEventListener('mouseenter', () => {
+          // Mark archive as hovering
+          archiveSection?.classList.add('is-hovering');
+          
+          // Clear all focused states
+          archivedMessages.forEach(m => m.classList.remove('focused'));
+          
+          // Get the indices to focus (hovered + neighbors)
+          const indicesToFocus = [idx];
+          
+          // Add previous message
+          if (idx > 0) indicesToFocus.push(idx - 1);
+          
+          // Add next 2 messages
+          if (idx + 1 < archivedMessages.length) indicesToFocus.push(idx + 1);
+          if (idx + 2 < archivedMessages.length) indicesToFocus.push(idx + 2);
+          
+          // Apply focused class with staggered timing
+          indicesToFocus.forEach((focusIdx, stagger) => {
+            setTimeout(() => {
+              archivedMessages[focusIdx].classList.add('focused');
+            }, stagger * 40);
+          });
+        });
+      });
+      
+      // Clear focus when leaving archive section
+      if (archiveSection) {
+        archiveSection.addEventListener('mouseleave', () => {
+          archiveSection.classList.remove('is-hovering');
+          archivedMessages.forEach(m => m.classList.remove('focused'));
+        });
+      }
     </script>
   </body>
 </html>
